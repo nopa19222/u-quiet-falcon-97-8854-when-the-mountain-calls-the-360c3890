@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — The ASCII Roguelike</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0e13; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #seedBox { position: fixed; left: 50%; top: 58%; transform: translateX(-50%);
+    display: none; gap: 8px; align-items: center; font: 16px monospace; color: #e6edf3; }
+  #seedBox input { font: 16px monospace; padding: 6px 10px; width: 180px;
+    background: #161b22; color: #ffd700; border: 1px solid #8b949e; border-radius: 4px; }
+  #seedBox button { font: 16px monospace; padding: 6px 14px; background: #ffd700;
+    color: #111; border: none; border-radius: 4px; cursor: pointer; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1240" height="920" aria-label="When the Mountain Calls: an ASCII roguelike. Move @ with arrow keys or WASD across nine mountain regions."></canvas>
+<div id="seedBox">
+  <label for="seedInput">Seed:</label>
+  <input id="seedInput" type="text" value="7" maxlength="24" autocomplete="off">
+  <button id="seedGo" type="button">Climb</button>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
